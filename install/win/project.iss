@@ -57,7 +57,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 
 [Files]
 Source: "{#BaseDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
-Source: "{#BinDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs; Excludes: "~*.*,*.log"
+Source: "{#BinDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs; Excludes: "~*.*,*.log,adapters.json"
 
 [Icons]
 Name: "{group}\{#AppName}"; Filename: "{app}\{#AppExe}"

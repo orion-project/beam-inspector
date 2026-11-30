@@ -37,8 +37,28 @@ namespace {
 
 HelpSystem *__instance = nullptr;
 
-static QString homePageUrl() { return "https://github.com/orion-project/beam-inspector"; }
-static QString newIssueUrl() { return "https://github.com/orion-project/beam-inspector/issues/new"; }
+static QString homePageUrl()
+{
+#ifdef FLAVOR_HOME_PAGE
+    return FLAVOR_HOME_PAGE;
+#else
+    return "https://github.com/orion-project/beam-inspector";
+#endif
+}
+
+static QString newIssueUrl()
+{
+#ifdef FLAVOR_ISSUE_PAGE
+    return FLAVOR_ISSUE_PAGE;
+#else
+    return "https://github.com/orion-project/beam-inspector/issues/new";
+#endif
+}
+
+static QString updatePageUrl()
+{
+    return "https://github.com/orion-project/beam-inspector/releases";
+}
 
 } // namespace
 
@@ -55,7 +75,11 @@ HelpSystem* HelpSystem::instance()
 
 QString HelpSystem::appVersion()
 {
-    return QString("%1.%2.%3").arg(APP_VER_MAJOR).arg(APP_VER_MINOR).arg(APP_VER_PATCH);
+    QString ver = QString("%1.%2.%3").arg(APP_VER_MAJOR).arg(APP_VER_MINOR).arg(APP_VER_PATCH);
+#ifdef FLAVOR_SUFFIX
+    ver = QString("%1-%2").arg(ver, FLAVOR_SUFFIX);
+#endif
+    return ver;
 }
 
 void HelpSystem::showContent()
@@ -263,7 +287,7 @@ curl -L --ssl-no-revoke \
 
         auto button = new QPushButton("      " + tr("Open download page") + "      ");
         connect(button, &QPushButton::clicked, this, []{
-            QDesktopServices::openUrl(QUrl("https://github.com/orion-project/beam-inspector/releases"));
+            QDesktopServices::openUrl(QUrl(updatePageUrl()));
         });
 
         auto browser = new QTextBrowser;
@@ -331,7 +355,13 @@ void HelpSystem::showAbout()
     connect(labelDate, &Label::clicked, this, [this]{ getReleases(false); });
 
     auto labelGit = new Label;
-    labelGit->setPixmap(QIcon(":/about/github").pixmap(60));
+    labelGit->setPixmap(QIcon(
+#ifdef FLAVOR_HOME_PAGE
+    ":/about/home"
+#else
+    ":/about/github"
+#endif
+    ).pixmap(60));
     labelGit->setCursor(Qt::PointingHandCursor);
     labelGit->setToolTip(homePageUrl());
     connect(labelGit, &Label::clicked, this, [this]{ visitHomePage(); });

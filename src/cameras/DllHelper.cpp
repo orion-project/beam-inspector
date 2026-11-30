@@ -98,7 +98,7 @@ static QString findLibDeps(const char* logId, const QString &sdkDir, const QStri
     PIMAGE_DOS_HEADER peHeader = (PIMAGE_DOS_HEADER)hLib;
     if (peHeader->e_magic != IMAGE_DOS_SIGNATURE)
     {
-        printf("Error: Not a valid PE file\n");
+        qWarning() << logId << "Not a valid PE file (IMAGE_DOS_SIGNATURE)" << libPath;
         FreeLibrary(hLib);
         return QString("Unable to load library %1: invalid PE-header").arg(libPath);
     }
@@ -106,7 +106,7 @@ static QString findLibDeps(const char* logId, const QString &sdkDir, const QStri
     PIMAGE_NT_HEADERS ntHeader = (PIMAGE_NT_HEADERS)((BYTE*)hLib + peHeader->e_lfanew);
     if (ntHeader->Signature != IMAGE_NT_SIGNATURE)
     {
-        printf("Error: Not a valid PE file\n");
+        qWarning() << logId << "Not a valid PE file (IMAGE_NT_SIGNATURE)" << libPath;
         FreeLibrary(hLib);
         return QString("Unable to load library %1: invalid NT-header").arg(libPath);
     }
@@ -117,7 +117,8 @@ static QString findLibDeps(const char* logId, const QString &sdkDir, const QStri
         ntHeader->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_IMPORT].VirtualAddress == 0)
     {
         FreeLibrary(hLib);
-        return QString("Unable to load library %1: imports is empty").arg(libPath);
+        qWarning() << logId << "imports are empty" << libPath;
+        return QString("Unable to load library %1: imports are empty").arg(libPath);
     }
     
     while (importDesc->Name != 0)

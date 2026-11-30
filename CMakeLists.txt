@@ -185,6 +185,14 @@ if(WITH_IDS)
     )
 endif()
 
+set(FLAVOR_INI_FILE "${CMAKE_CURRENT_SOURCE_DIR}/flavor.ini")
+if(EXISTS "${FLAVOR_INI_FILE}")
+    file(STRINGS "${FLAVOR_INI_FILE}" FLAVOR_DEFS)
+    # Exclude empty lines, comments (# or ;), and [Section] headers
+    list(FILTER FLAVOR_DEFS EXCLUDE REGEX "^[ \t]*([#;\\[.*\\].*)?$")
+    target_compile_definitions(${PROJECT_NAME} PRIVATE ${FLAVOR_DEFS})
+endif()
+
 if(CHECK_UPDATES_WITH_CURL)
     add_definitions(-DCHECK_UPDATES_WITH_CURL)
 endif()

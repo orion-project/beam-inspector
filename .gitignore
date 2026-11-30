@@ -25,3 +25,4 @@ track_mem*.csv
 qt.conf
 adapters.json
 adapters
+flavor*.ini

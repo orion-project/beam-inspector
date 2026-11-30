@@ -21,9 +21,21 @@ int main(int argc, char *argv[])
     QCoreApplication::setAttribute(Qt::AA_UseHighDpiPixmaps, true);
 #endif
 
+    QString appName = QStringLiteral("Beam Inspector");
+#ifdef FLAVOR_SUFFIX
+    appName = QStringLiteral("%1 (%2)").arg(appName, FLAVOR_SUFFIX);
+#endif
+    QString orgName = QStringLiteral(
+#ifdef FLAVOR_ORG_NAME
+    FLAVOR_ORG_NAME
+#else
+    "orion-project.org"
+#endif
+    );
+
     QApplication app(argc, argv);
-    app.setApplicationName("Beam Inspector");
-    app.setOrganizationName("orion-project.org");
+    app.setApplicationName(appName);
+    app.setOrganizationName(orgName);
     app.setApplicationVersion(HelpSystem::appVersion());
     app.setStyle("Fusion");
 

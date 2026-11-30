@@ -53,6 +53,7 @@
     <qresource prefix="/about">
         <file alias="bg">../img/about_bg.png</file>
         <file alias="github">../img/logos/github.svg</file>
+        <file alias="home">../img/logos/home.svg</file>
         <file alias="n2-photonics">../img/logos/n2-photonics.png</file>
         <file alias="qt">../img/logos/qt.svg</file>
     </qresource>
